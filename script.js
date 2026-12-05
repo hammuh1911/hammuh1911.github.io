@@ -3,31 +3,23 @@
 const button = document.getElementById("themeToggle");
 
 if (button) {
-
-    // Restore previous theme
+    // Restore the previously selected theme.
     if (localStorage.getItem("theme") === "dark") {
         document.body.classList.add("dark-mode");
         button.textContent = "☀️ Light Mode";
     }
 
     button.addEventListener("click", function () {
-
         document.body.classList.toggle("dark-mode");
 
         if (document.body.classList.contains("dark-mode")) {
-
             localStorage.setItem("theme", "dark");
             button.textContent = "☀️ Light Mode";
-
         } else {
-
             localStorage.setItem("theme", "light");
             button.textContent = "🌙 Dark Mode";
-
         }
-
     });
-
 }
 
 function copyPrompt(elementId) {
